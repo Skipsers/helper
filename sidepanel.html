@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500;600&family=Cormorant+Garamond:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    #app {
+      width: 100%;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-left">
+        <i class="fas fa-gavel court-icon"></i>
+        <hgroup>
+          <h1>Court Helper</h1>
+          <p>Arizona RP | State Love</p>
+        </hgroup>
+      </div>
+      <div class="header-right">
+        <button id="soundToggleBtn" class="sound-toggle" title="Вкл/Выкл звук">
+          <i class="fas fa-volume-up"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="header-separator"></div>
+
+    <details class="settings-panel" data-key="settingsPanel">
+      <summary><i class="fas fa-palette"></i> Настройки оформления</summary>
+      <div class="details-content">
+        <div class="setting-item">
+          <label><i class="fas fa-palette"></i> Цветовая тема</label>
+          <div class="theme-options" id="themeOptions">
+            <div class="theme-circle" data-theme="gold" title="Золотая классика" style="background: #d4af37;"></div>
+            <div class="theme-circle" data-theme="platinum" title="Платиновый шик" style="background: #e5e4e2;"></div>
+            <div class="theme-circle" data-theme="steel" title="Тёмная сталь" style="background: #7a92b0;"></div>
+            <div class="theme-circle" data-theme="emerald" title="Изумруд" style="background: #2ecc71;"></div>
+            <div class="theme-circle" data-theme="ruby" title="Рубиновый" style="background: #e74c3c;"></div>
+            <div class="theme-circle" data-theme="sapphire" title="Сапфировый" style="background: #3498db;"></div>
+          </div>
+        </div>
+<div class="setting-item">
+  <label><i class="fas fa-font"></i> Шрифт</label>
+  <select id="fontSelect">
+    <option value="default">Стандартный (Open Sans)</option>
+    <option value="times">Times New Roman</option>
+    <option value="roboto">Roboto</option>
+    <option value="georgia">Georgia</option>
+    <option value="courier">Courier New</option>
+    <option value="arial">Arial</option>
+  </select>
+</div>
+        <div class="setting-item">
+          <label><i class="fas fa-image"></i> Фон</label>
+          <select id="bgSelect">
+            <option value="auto">🔄 Авто (по времени)</option>
+            <option value="dark">🌑 Тёмный</option>
+            <option value="star">🌌 Звёздное небо</option>
+            <option value="velvet">🎭 Тёмный бархат</option>
+            <option value="hexagon">⬡ Геометрические соты</option>
+            <option value="cosmos">🌌 Космос</option>
+            <option value="clouds">☁️ Облака</option>
+            <option value="abstract">🎨 Абстракция</option>
+            <option value="graphite">⚫ Графит</option>
+          </select>
+        </div>
+      </div>
+    </details>
+
+    <details class="collapsible-section" data-key="judgeSection">
+      <summary><i class="fas fa-user-tie"></i> Судья и подпись</summary>
+      <div class="details-content">
+        <div class="form-group">
+          <label>Имя судьи</label>
+          <input type="text" id="judgeName" placeholder="Например: C.Young">
+        </div>
+        <div class="form-group">
+          <label>Подпись (текст или ссылка)</label>
+          <input type="text" id="signature" placeholder="Текст или ссылка на imgur">
+        </div>
+      </div>
+    </details>
+
+    <details class="collapsible-section" data-key="partiesSection">
+      <summary><i class="fas fa-users"></i> Стороны искового заявления</summary>
+      <div class="details-content">
+        <div class="form-group">
+          <label>Истец (можно изменить)</label>
+          <input type="text" id="plaintiffInput" placeholder="Автоматически, но можно вручную">
+        </div>
+        <div class="form-group">
+          <label>Ответчик (можно изменить)</label>
+          <input type="text" id="defendantInput" placeholder="Автоматически, но можно вручную">
+        </div>
+      </div>
+    </details>
+
+    <div class="form-group">
+      <label><i class="fas fa-folder-open"></i> Категория</label>
+      <select id="docType">
+        <option value="" disabled selected>⚖️ Выберите категорию</option>
+        <option value="consideration">📋 Рассмотрение искового заявления</option>
+        <option value="motion">📝 Ходатайства</option>
+        <option value="recusal">🚫 Отводы</option>
+        <option value="warrant">📜 Ордера</option>
+        <option value="custom">✏️ Произвольное постановление</option>
+      </select>
+    </div>
+
+    <div class="form-group" id="subtypeGroup" style="display: none;">
+      <label><i class="fas fa-tasks"></i> Действие</label>
+      <div id="subtypeContainer" class="subtype-radio-group"></div>
+    </div>
+
+    <div id="approveConstructor" style="display: none; flex-direction: column; gap: 12px;">
+      <div class="form-group">
+        <label><i class="fas fa-scale-balanced"></i> Производство</label>
+        <select id="approveStatus">
+          <option value="full">Полное утверждение</option>
+          <option value="part">Частичное утверждение</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-gavel"></i> Действия ответчика</label>
+        <select id="defendantAction">
+          <option value="legal">Правомерны</option>
+          <option value="illegal">Неправомерны</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-check-circle"></i> Исковые требования</label>
+        <select id="claimStatus">
+          <option value="yes">Удовлетворить полностью</option>
+          <option value="part">Удовлетворить частично</option>
+          <option value="no">Не удовлетворять</option>
+        </select>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="isGov">
+        <label for="isGov"><i class="fas fa-building"></i> На гос. сотрудника</label>
+      </div>
+      <div class="form-group" id="govActionsGroup" style="display: none;">
+        <label><i class="fas fa-exclamation-triangle"></i> Мера наказания</label>
+        <select id="govPunishment">
+          <option value="warn">Устное предупреждение</option>
+          <option value="reprimand">Дисциплинарный выговор</option>
+          <option value="demote">Понижение</option>
+          <option value="fire">Увольнение</option>
+        </select>
+      </div>
+      <div class="form-group" id="compensationGroup" style="display: none;">
+        <label><i class="fas fa-dollar-sign"></i> Сумма компенсации ($)</label>
+        <input type="text" id="compensationAmount" placeholder="Например: 5000">
+      </div>
+    </div>
+
+    <div class="form-group" id="reasonGroup" style="display: none;">
+      <label><i class="fas fa-exclamation-circle"></i> Причина нарушения</label>
+      <select id="reasonType">
+        <option value="form">Нарушение регламента подачи</option>
+        <option value="evidence">Недостаточность доказательств</option>
+        <option value="insult">Оскорбления / Бред</option>
+      </select>
+    </div>
+
+    <div class="form-group" id="customGroup" style="display: none;">
+      <label><i class="fas fa-edit"></i> Текст постановления</label>
+      <textarea id="customText" rows="5" placeholder="Введите ваш текст... Можно использовать {PLAINTIFF}, {DEFENDANT}, {CASE_NUMBER}, {CURRENT_DATE}"></textarea>
+    </div>
+
+    <button id="insertBtn" class="primary-btn"><i class="fas fa-gavel"></i> Вставить в редактор</button>
+    <div id="status" class="status-msg"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
